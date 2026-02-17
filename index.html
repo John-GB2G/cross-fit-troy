@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CrossFit Troy | Strength. Community. Growth. — Columbia, SC</title>
+  <meta name="description" content="CrossFit Troy in Columbia, SC — premier strength training, HIIT, group classes & personal training. Join our community and unleash your best.">
+  <meta property="og:title" content="CrossFit Troy | Strength. Community. Growth.">
+  <meta property="og:description" content="Premier CrossFit gym in Columbia, SC. Strength training, HIIT, group classes & personal training.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/og-image.jpg">
+  <meta name="theme-color" content="#1a1a1a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- ===== STREAMFIT INTEGRATION =====
+       Once you have your StreamFit account, paste your embed script here.
+       StreamFit will provide a <script> tag like:
+       <script src="https://app.streamfit.com/embed/YOUR_GYM_ID.js"></script>
+       ===== END STREAMFIT ===== -->
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="nav__container">
+      <a href="#hero" class="nav__logo" aria-label="CrossFit Troy Home">
+        <span class="nav__logo-icon">&#9670;</span>
+        <span class="nav__logo-text">CROSSFIT<strong>TROY</strong></span>
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__menu" id="navMenu" role="menubar">
+        <li role="none"><a href="#hero" role="menuitem" class="nav__link active">Home</a></li>
+        <li role="none"><a href="#about" role="menuitem" class="nav__link">About</a></li>
+        <li role="none"><a href="#programs" role="menuitem" class="nav__link">Programs</a></li>
+        <li role="none"><a href="#pricing" role="menuitem" class="nav__link">Pricing</a></li>
+        <li role="none"><a href="#schedule" role="menuitem" class="nav__link">Schedule</a></li>
+        <li role="none"><a href="#contact" role="menuitem" class="nav__link">Contact</a></li>
+        <li role="none"><a href="#contact" role="menuitem" class="nav__cta-btn">Get Started</a></li>
+        <!-- StreamFit Member Portal Login -->
+        <li role="none"><a href="#" id="streamfitLogin" role="menuitem" class="nav__link nav__link--portal" data-streamfit="member-login">Member Login</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero__bg">
+      <div class="hero__grid-lines"></div>
+      <div class="hero__particles" id="heroParticles"></div>
+      <div class="hero__gradient"></div>
+    </div>
+    <div class="hero__content">
+      <p class="hero__subtitle reveal">COLUMBIA, SC</p>
+      <h1 class="hero__title reveal">
+        <span class="hero__title-line">TRAIN HARD.</span>
+        <span class="hero__title-line hero__title-line--accent">TRAIN SMART.</span>
+      </h1>
+      <p class="hero__tagline reveal">Strength. Community. Growth.</p>
+      <div class="hero__actions reveal">
+        <a href="#contact" class="btn btn--primary btn--glow" data-streamfit="book-trial">Book Free Trial</a>
+        <a href="#programs" class="btn btn--outline">Explore Programs</a>
+      </div>
+      <div class="hero__stats reveal">
+        <div class="hero__stat">
+          <span class="hero__stat-number" data-target="500">0</span><span class="hero__stat-suffix">+</span>
+          <span class="hero__stat-label">Members</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-number" data-target="15">0</span><span class="hero__stat-suffix">+</span>
+          <span class="hero__stat-label">Coaches</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-number" data-target="30">0</span><span class="hero__stat-suffix">+</span>
+          <span class="hero__stat-label">Classes/Week</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-number" data-target="8">0</span>
+          <span class="hero__stat-label">Years Strong</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__scroll-indicator" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===== WHY CHOOSE US ===== -->
+  <section class="why" id="why">
+    <div class="section__skew-top"></div>
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__tag">Why Us</span>
+        <h2 class="section-header__title">UNLEASH YOUR <span class="text-accent">BEST</span></h2>
+        <p class="section-header__desc">More than a gym — a community that pushes you to grow stronger every day.</p>
+      </div>
+      <div class="why__grid">
+        <div class="why__card reveal" style="--delay: 0">
+          <div class="why__card-icon">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/><path d="M16 24h16M24 16v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="why__card-title">Expert Coaching</h3>
+          <p class="why__card-desc">Certified trainers who know how to push your limits safely and effectively.</p>
+        </div>
+        <div class="why__card reveal" style="--delay: 1">
+          <div class="why__card-icon">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 8l4 8 8 1-6 5 2 8-8-4-8 4 2-8-6-5 8-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="why__card-title">Proven Results</h3>
+          <p class="why__card-desc">Our members see real transformations — strength gains, fat loss, and confidence.</p>
+        </div>
+        <div class="why__card reveal" style="--delay: 2">
+          <div class="why__card-icon">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="16" r="6" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="22" r="4" stroke="currentColor" stroke-width="2"/><circle cx="34" cy="22" r="4" stroke="currentColor" stroke-width="2"/><path d="M10 38c0-6 6-10 14-10s14 4 14 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="why__card-title">Strong Community</h3>
+          <p class="why__card-desc">A supportive, inclusive tribe that cheers you on through every rep.</p>
+        </div>
+        <div class="why__card reveal" style="--delay: 3">
+          <div class="why__card-icon">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="10" y="10" width="28" height="28" rx="4" stroke="currentColor" stroke-width="2"/><path d="M18 24l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="why__card-title">Flexible Programs</h3>
+          <p class="why__card-desc">From 5 AM to 7 PM, find a class and format that fits your life.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about__row">
+        <div class="about__image-block reveal">
+          <div class="about__image-wrapper">
+            <img class="about__image" src="images/gym-photo.avif" alt="CrossFit Troy gym — athletes training in Columbia, SC" loading="lazy">
+            <div class="about__image-border"></div>
+          </div>
+        </div>
+        <div class="about__text-block reveal">
+          <span class="section-header__tag">Our Story</span>
+          <h2 class="about__title">COMMUNITY-FOCUSED <span class="text-accent">FITNESS</span></h2>
+          <p>Founded in Columbia, SC, CrossFit Troy was built on a simple belief: fitness is better together. We're not your average gym — we're a family of athletes, beginners, and everyone in between who show up and put in the work.</p>
+          <p>Our mission is to empower every member with expert coaching, proven programming, and an atmosphere that turns goals into gains. Whether you're lifting for the first time or chasing competition PRs, this is your home.</p>
+          <div class="about__values">
+            <div class="about__value">
+              <span class="about__value-number">01</span>
+              <span class="about__value-text">Integrity in Training</span>
+            </div>
+            <div class="about__value">
+              <span class="about__value-number">02</span>
+              <span class="about__value-text">Community First</span>
+            </div>
+            <div class="about__value">
+              <span class="about__value-number">03</span>
+              <span class="about__value-text">Relentless Growth</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trainers -->
+      <div class="trainers">
+        <div class="section-header reveal">
+          <span class="section-header__tag">The Team</span>
+          <h2 class="section-header__title">MEET YOUR <span class="text-accent">COACHES</span></h2>
+        </div>
+        <div class="trainers__grid">
+          <div class="trainers__card reveal" style="--delay: 0">
+            <div class="trainers__photo" style="background: linear-gradient(135deg, #333, #555);">
+              <span class="trainers__photo-placeholder">PHOTO</span>
+            </div>
+            <div class="trainers__info">
+              <h3>Coach Mike</h3>
+              <span class="trainers__role">Head Coach / Owner</span>
+              <p>CrossFit L3, 10+ years coaching. Specializes in Olympic lifting and competition prep.</p>
+            </div>
+          </div>
+          <div class="trainers__card reveal" style="--delay: 1">
+            <div class="trainers__photo" style="background: linear-gradient(135deg, #333, #555);">
+              <span class="trainers__photo-placeholder">PHOTO</span>
+            </div>
+            <div class="trainers__info">
+              <h3>Coach Sarah</h3>
+              <span class="trainers__role">Strength & Conditioning</span>
+              <p>CSCS certified, former collegiate athlete. Passionate about building functional strength.</p>
+            </div>
+          </div>
+          <div class="trainers__card reveal" style="--delay: 2">
+            <div class="trainers__photo" style="background: linear-gradient(135deg, #333, #555);">
+              <span class="trainers__photo-placeholder">PHOTO</span>
+            </div>
+            <div class="trainers__info">
+              <h3>Coach Jay</h3>
+              <span class="trainers__role">HIIT / Conditioning</span>
+              <p>CrossFit L2, nutrition coach. Helps members crush conditioning and dial in their fuel.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROGRAMS ===== -->
+  <section class="programs" id="programs">
+    <div class="section__skew-top"></div>
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__tag">What We Offer</span>
+        <h2 class="section-header__title">OUR <span class="text-accent">PROGRAMS</span></h2>
+        <p class="section-header__desc">Structured programming for every fitness level. Find your fit.</p>
+      </div>
+      <div class="programs__grid">
+        <div class="programs__card reveal" style="--delay: 0">
+          <div class="programs__card-icon">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect x="4" y="28" width="56" height="8" rx="2" stroke="currentColor" stroke-width="2.5"/>
+              <rect x="8" y="22" width="8" height="20" rx="2" stroke="currentColor" stroke-width="2.5"/>
+              <rect x="48" y="22" width="8" height="20" rx="2" stroke="currentColor" stroke-width="2.5"/>
+              <rect x="16" y="26" width="6" height="12" rx="1" stroke="currentColor" stroke-width="2"/>
+              <rect x="42" y="26" width="6" height="12" rx="1" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="programs__card-title">Strength Training</h3>
+          <p class="programs__card-desc">Structured barbell and accessory work. Build raw power with periodized programming designed for progressive overload.</p>
+          <a href="#contact" class="programs__card-link">Learn More &rarr;</a>
+        </div>
+        <div class="programs__card reveal" style="--delay: 1">
+          <div class="programs__card-icon">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 8v48M16 16l16 16-16 16M48 16L32 32l16 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="programs__card-title">HIIT / Conditioning</h3>
+          <p class="programs__card-desc">High-intensity interval training that torches calories and builds endurance. Fast-paced, fun, and brutally effective.</p>
+          <a href="#contact" class="programs__card-link">Learn More &rarr;</a>
+        </div>
+        <div class="programs__card reveal" style="--delay: 2">
+          <div class="programs__card-icon">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="24" cy="20" r="8" stroke="currentColor" stroke-width="2.5"/>
+              <circle cx="40" cy="20" r="8" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M8 52c0-10 8-16 16-16h16c8 0 16 6 16 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="programs__card-title">Group Classes</h3>
+          <p class="programs__card-desc">Coach-led WODs in a motivating group setting. Scale to your level and feed off the energy of the community.</p>
+          <a href="#contact" class="programs__card-link">Learn More &rarr;</a>
+        </div>
+        <div class="programs__card reveal" style="--delay: 3">
+          <div class="programs__card-icon">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="18" r="10" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M16 56c0-10 8-18 16-18s16 8 16 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M32 38v10M26 44h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="programs__card-title">Personal Training</h3>
+          <p class="programs__card-desc">1-on-1 sessions tailored to your goals. Perfect for accelerated results, injury rehab, or competition prep.</p>
+          <a href="#contact" class="programs__card-link">Learn More &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__tag">Membership</span>
+        <h2 class="section-header__title">FIND YOUR <span class="text-accent">PLAN</span></h2>
+        <p class="section-header__desc">Transparent pricing. No contracts. Cancel anytime.</p>
+      </div>
+      <div class="pricing__grid">
+        <div class="pricing__card reveal" style="--delay: 0">
+          <div class="pricing__card-header">
+            <h3>Basic</h3>
+            <div class="pricing__price">
+              <span class="pricing__currency">$</span>
+              <span class="pricing__amount">99</span>
+              <span class="pricing__period">/mo</span>
+            </div>
+          </div>
+          <ul class="pricing__features">
+            <li>3 Classes / Week</li>
+            <li>Open Gym Access</li>
+            <li>Community Events</li>
+            <li>Mobile App Access</li>
+          </ul>
+          <a href="#contact" class="btn btn--outline btn--full" data-streamfit="signup" data-plan="basic">Get Started</a>
+        </div>
+        <div class="pricing__card pricing__card--featured reveal" style="--delay: 1">
+          <div class="pricing__card-badge">Most Popular</div>
+          <div class="pricing__card-header">
+            <h3>Standard</h3>
+            <div class="pricing__price">
+              <span class="pricing__currency">$</span>
+              <span class="pricing__amount">159</span>
+              <span class="pricing__period">/mo</span>
+            </div>
+          </div>
+          <ul class="pricing__features">
+            <li>Unlimited Classes</li>
+            <li>Open Gym Access</li>
+            <li>Nutrition Guidance</li>
+            <li>Community Events</li>
+            <li>Mobile App Access</li>
+            <li>InBody Scans Monthly</li>
+          </ul>
+          <a href="#contact" class="btn btn--primary btn--full btn--glow" data-streamfit="signup" data-plan="standard">Join Now</a>
+        </div>
+        <div class="pricing__card reveal" style="--delay: 2">
+          <div class="pricing__card-header">
+            <h3>Premium</h3>
+            <div class="pricing__price">
+              <span class="pricing__currency">$</span>
+              <span class="pricing__amount">249</span>
+              <span class="pricing__period">/mo</span>
+            </div>
+          </div>
+          <ul class="pricing__features">
+            <li>Everything in Standard</li>
+            <li>2x Personal Training / Mo</li>
+            <li>Custom Programming</li>
+            <li>Priority Booking</li>
+            <li>Guest Passes (2/mo)</li>
+          </ul>
+          <a href="#contact" class="btn btn--outline btn--full" data-streamfit="signup" data-plan="premium">Go Premium</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCHEDULE ===== -->
+  <section class="schedule" id="schedule">
+    <div class="section__skew-top"></div>
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__tag">Weekly Schedule</span>
+        <h2 class="section-header__title">CLASS <span class="text-accent">TIMES</span></h2>
+        <p class="section-header__desc">Find a time that works for you. All levels welcome.</p>
+      </div>
+      <!-- StreamFit Schedule Widget: replaces static schedule when active -->
+      <div class="streamfit-widget" id="streamfitSchedule" data-streamfit="schedule-widget" hidden>
+        <!-- StreamFit will inject the live schedule widget here -->
+        <p class="streamfit-widget__placeholder">Loading live schedule...</p>
+      </div>
+
+      <!-- Static fallback schedule (shown until StreamFit is connected) -->
+      <div class="schedule__wrapper reveal" id="staticSchedule">
+        <div class="schedule__tabs" role="tablist">
+          <button class="schedule__tab active" role="tab" data-day="mon" aria-selected="true">Mon</button>
+          <button class="schedule__tab" role="tab" data-day="tue" aria-selected="false">Tue</button>
+          <button class="schedule__tab" role="tab" data-day="wed" aria-selected="false">Wed</button>
+          <button class="schedule__tab" role="tab" data-day="thu" aria-selected="false">Thu</button>
+          <button class="schedule__tab" role="tab" data-day="fri" aria-selected="false">Fri</button>
+          <button class="schedule__tab" role="tab" data-day="sat" aria-selected="false">Sat</button>
+          <button class="schedule__tab" role="tab" data-day="sun" aria-selected="false">Sun</button>
+        </div>
+        <div class="schedule__content">
+          <!-- Monday -->
+          <div class="schedule__day active" data-day="mon" role="tabpanel">
+            <div class="schedule__class">
+              <span class="schedule__time">5:30 AM</span>
+              <span class="schedule__name">CrossFit WOD</span>
+              <span class="schedule__coach">Coach Mike</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">7:00 AM</span>
+              <span class="schedule__name">Strength Training</span>
+              <span class="schedule__coach">Coach Sarah</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">9:00 AM</span>
+              <span class="schedule__name">Open Gym</span>
+              <span class="schedule__coach">Staff</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">12:00 PM</span>
+              <span class="schedule__name">HIIT Express</span>
+              <span class="schedule__coach">Coach Jay</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">4:30 PM</span>
+              <span class="schedule__name">CrossFit WOD</span>
+              <span class="schedule__coach">Coach Mike</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">5:30 PM</span>
+              <span class="schedule__name">Group Class</span>
+              <span class="schedule__coach">Coach Sarah</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">6:30 PM</span>
+              <span class="schedule__name">Conditioning</span>
+              <span class="schedule__coach">Coach Jay</span>
+            </div>
+          </div>
+          <!-- Tuesday -->
+          <div class="schedule__day" data-day="tue" role="tabpanel" hidden>
+            <div class="schedule__class">
+              <span class="schedule__time">5:30 AM</span>
+              <span class="schedule__name">HIIT / Conditioning</span>
+              <span class="schedule__coach">Coach Jay</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">7:00 AM</span>
+              <span class="schedule__name">CrossFit WOD</span>
+              <span class="schedule__coach">Coach Mike</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">9:00 AM</span>
+              <span class="schedule__name">Open Gym</span>
+              <span class="schedule__coach">Staff</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">12:00 PM</span>
+              <span class="schedule__name">Strength Training</span>
+              <span class="schedule__coach">Coach Sarah</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">4:30 PM</span>
+              <span class="schedule__name">Olympic Lifting</span>
+              <span class="schedule__coach">Coach Mike</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">5:30 PM</span>
+              <span class="schedule__name">CrossFit WOD</span>
+              <span class="schedule__coach">Coach Sarah</span>
+            </div>
+          </div>
+          <!-- Wednesday -->
+          <div class="schedule__day" data-day="wed" role="tabpanel" hidden>
+            <div class="schedule__class">
+              <span class="schedule__time">5:30 AM</span>
+              <span class="schedule__name">CrossFit WOD</span>
+              <span class="schedule__coach">Coach Sarah</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">7:00 AM</span>
+              <span class="schedule__name">Strength Training</span>
+              <span class="schedule__coach">Coach Mike</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">9:00 AM</span>
+              <span class="schedule__name">Mobility & Recovery</span>
+              <span class="schedule__coach">Coach Jay</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">12:00 PM</span>
+              <span class="schedule__name">HIIT Express</span>
+              <span class="schedule__coach">Coach Jay</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">4:30 PM</span>
+              <span class="schedule__name">CrossFit WOD</span>
+              <span class="schedule__coach">Coach Mike</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">5:30 PM</span>
+              <span class="schedule__name">Group Class</span>
+              <span class="schedule__coach">Coach Sarah</span>
+            </div>
+          </div>
+          <!-- Thursday -->
+          <div class="schedule__day" data-day="thu" role="tabpanel" hidden>
+            <div class="schedule__class">
+              <span class="schedule__time">5:30 AM</span>
+              <span class="schedule__name">HIIT / Conditioning</span>
+              <span class="schedule__coach">Coach Jay</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">7:00 AM</span>
+              <span class="schedule__name">CrossFit WOD</span>
+              <span class="schedule__coach">Coach Mike</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">9:00 AM</span>
+              <span class="schedule__name">Open Gym</span>
+              <span class="schedule__coach">Staff</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">12:00 PM</span>
+              <span class="schedule__name">Strength Training</span>
+              <span class="schedule__coach">Coach Sarah</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">5:30 PM</span>
+              <span class="schedule__name">CrossFit WOD</span>
+              <span class="schedule__coach">Coach Mike</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">6:30 PM</span>
+              <span class="schedule__name">Personal Training</span>
+              <span class="schedule__coach">By Appointment</span>
+            </div>
+          </div>
+          <!-- Friday -->
+          <div class="schedule__day" data-day="fri" role="tabpanel" hidden>
+            <div class="schedule__class">
+              <span class="schedule__time">5:30 AM</span>
+              <span class="schedule__name">CrossFit WOD</span>
+              <span class="schedule__coach">Coach Mike</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">7:00 AM</span>
+              <span class="schedule__name">Strength Training</span>
+              <span class="schedule__coach">Coach Sarah</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">9:00 AM</span>
+              <span class="schedule__name">Open Gym</span>
+              <span class="schedule__coach">Staff</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">12:00 PM</span>
+              <span class="schedule__name">HIIT Express</span>
+              <span class="schedule__coach">Coach Jay</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">4:30 PM</span>
+              <span class="schedule__name">Friday Throwdown</span>
+              <span class="schedule__coach">All Coaches</span>
+            </div>
+          </div>
+          <!-- Saturday -->
+          <div class="schedule__day" data-day="sat" role="tabpanel" hidden>
+            <div class="schedule__class">
+              <span class="schedule__time">8:00 AM</span>
+              <span class="schedule__name">Community WOD</span>
+              <span class="schedule__coach">All Coaches</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">9:30 AM</span>
+              <span class="schedule__name">Olympic Lifting</span>
+              <span class="schedule__coach">Coach Mike</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">10:30 AM</span>
+              <span class="schedule__name">Open Gym</span>
+              <span class="schedule__coach">Staff</span>
+            </div>
+          </div>
+          <!-- Sunday -->
+          <div class="schedule__day" data-day="sun" role="tabpanel" hidden>
+            <div class="schedule__class">
+              <span class="schedule__time">9:00 AM</span>
+              <span class="schedule__name">Yoga & Mobility</span>
+              <span class="schedule__coach">Guest Instructor</span>
+            </div>
+            <div class="schedule__class">
+              <span class="schedule__time">10:30 AM</span>
+              <span class="schedule__name">Open Gym</span>
+              <span class="schedule__coach">Staff</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__tag">Testimonials</span>
+        <h2 class="section-header__title">WHAT OUR <span class="text-accent">MEMBERS</span> SAY</h2>
+      </div>
+      <div class="testimonials__grid">
+        <div class="testimonials__card reveal" style="--delay: 0">
+          <div class="testimonials__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote class="testimonials__quote">"CrossFit Troy changed my life. I've lost 40 lbs, gained muscle, and found a community that genuinely cares. Best decision I ever made."</blockquote>
+          <div class="testimonials__author">
+            <div class="testimonials__avatar">JD</div>
+            <div>
+              <strong>Jake D.</strong>
+              <span>Member since 2022</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonials__card reveal" style="--delay: 1">
+          <div class="testimonials__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote class="testimonials__quote">"The coaches here are next level. They scale everything perfectly whether you're day 1 or year 5. I've never felt more confident in a gym."</blockquote>
+          <div class="testimonials__author">
+            <div class="testimonials__avatar">AM</div>
+            <div>
+              <strong>Ashley M.</strong>
+              <span>Member since 2021</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonials__card reveal" style="--delay: 2">
+          <div class="testimonials__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote class="testimonials__quote">"I came for the workouts, stayed for the people. The 5:30 AM crew is my second family. Can't imagine training anywhere else."</blockquote>
+          <div class="testimonials__author">
+            <div class="testimonials__avatar">RT</div>
+            <div>
+              <strong>Rob T.</strong>
+              <span>Member since 2020</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="cta-banner">
+    <div class="cta-banner__bg"></div>
+    <div class="container">
+      <div class="cta-banner__content reveal">
+        <h2>READY TO <span class="text-accent">START?</span></h2>
+        <p>Your first class is free. No pressure. No commitment. Just show up and see what you're made of.</p>
+        <div class="cta-banner__actions">
+          <a href="#contact" class="btn btn--primary btn--large btn--glow" data-streamfit="book-trial">Book Free Trial</a>
+          <a href="tel:+18035551234" class="btn btn--outline btn--large">Call (803) 555-1234</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__tag">Get In Touch</span>
+        <h2 class="section-header__title">CONTACT <span class="text-accent">US</span></h2>
+        <p class="section-header__desc">Drop in, call, or fill out the form. We'd love to hear from you.</p>
+      </div>
+      <div class="contact__grid">
+        <div class="contact__info reveal">
+          <div class="contact__info-card">
+            <h3>Visit Us</h3>
+            <p>1234 Main Street<br>Columbia, SC 29201</p>
+          </div>
+          <div class="contact__info-card">
+            <h3>Hours</h3>
+            <p>Mon–Fri: 5:00 AM – 8:00 PM<br>Saturday: 8:00 AM – 12:00 PM<br>Sunday: 9:00 AM – 12:00 PM</p>
+          </div>
+          <div class="contact__info-card">
+            <h3>Contact</h3>
+            <p>
+              <a href="tel:+18035551234">(803) 555-1234</a><br>
+              <a href="mailto:info@crossfittroy.com">info@crossfittroy.com</a>
+            </p>
+          </div>
+          <div class="contact__info-card">
+            <h3>Follow Us</h3>
+            <div class="contact__socials">
+              <a href="#" aria-label="Instagram" class="contact__social-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="#" aria-label="Facebook" class="contact__social-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+              </a>
+              <a href="#" aria-label="YouTube" class="contact__social-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+              </a>
+            </div>
+          </div>
+          <!-- Google Maps Embed -->
+          <div class="contact__map">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d105912.34649498616!2d-81.09811844414063!3d34.00071439999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88f8a5b2e1c1b3e7%3A0x2e0b3b3b3b3b3b3b!2sColumbia%2C%20SC!5e0!3m2!1sen!2sus!4v1699999999999"
+              width="100%"
+              height="250"
+              style="border:0; border-radius: 12px;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="CrossFit Troy Location - Columbia, SC"
+            ></iframe>
+          </div>
+        </div>
+        <div class="contact__form-wrapper reveal">
+          <form class="contact__form" id="contactForm" novalidate>
+            <h3>Send Us a Message</h3>
+            <div class="form__group">
+              <label for="formName">Full Name <span class="required">*</span></label>
+              <input type="text" id="formName" name="name" required autocomplete="name" placeholder="Your full name">
+              <span class="form__error" id="nameError"></span>
+            </div>
+            <div class="form__group">
+              <label for="formEmail">Email <span class="required">*</span></label>
+              <input type="email" id="formEmail" name="email" required autocomplete="email" placeholder="your@email.com">
+              <span class="form__error" id="emailError"></span>
+            </div>
+            <div class="form__group">
+              <label for="formPhone">Phone</label>
+              <input type="tel" id="formPhone" name="phone" autocomplete="tel" placeholder="(803) 555-1234">
+              <span class="form__error" id="phoneError"></span>
+            </div>
+            <div class="form__group">
+              <label for="formClass">Preferred Class</label>
+              <select id="formClass" name="preferred_class">
+                <option value="">Select a class (optional)</option>
+                <option value="crossfit">CrossFit WOD</option>
+                <option value="strength">Strength Training</option>
+                <option value="hiit">HIIT / Conditioning</option>
+                <option value="group">Group Classes</option>
+                <option value="personal">Personal Training</option>
+                <option value="unsure">Not sure yet</option>
+              </select>
+            </div>
+            <div class="form__group">
+              <label for="formMessage">Message <span class="required">*</span></label>
+              <textarea id="formMessage" name="message" rows="4" required placeholder="How can we help you?"></textarea>
+              <span class="form__error" id="messageError"></span>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full btn--glow">
+              <span class="btn__text">Send Message</span>
+              <span class="btn__loader" hidden>Sending...</span>
+            </button>
+            <div class="form__success" id="formSuccess" hidden>
+              <p>Thanks! We'll be in touch soon.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#hero" class="nav__logo">
+            <span class="nav__logo-icon">&#9670;</span>
+            <span class="nav__logo-text">CROSSFIT<strong>TROY</strong></span>
+          </a>
+          <p>Strength. Community. Growth.<br>Columbia, SC's premier CrossFit box.</p>
+        </div>
+        <div class="footer__links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__links">
+          <h4>Programs</h4>
+          <ul>
+            <li><a href="#programs">Strength Training</a></li>
+            <li><a href="#programs">HIIT / Conditioning</a></li>
+            <li><a href="#programs">Group Classes</a></li>
+            <li><a href="#programs">Personal Training</a></li>
+          </ul>
+        </div>
+        <div class="footer__contact">
+          <h4>Contact</h4>
+          <p>1234 Main Street<br>Columbia, SC 29201</p>
+          <p><a href="tel:+18035551234">(803) 555-1234</a></p>
+          <p><a href="mailto:info@crossfittroy.com">info@crossfittroy.com</a></p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 CrossFit Troy. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
