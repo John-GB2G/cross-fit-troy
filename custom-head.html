@@ -1,0 +1,66 @@
+<!--
+  CROSSFIT TROY — Wix Custom Head Code
+  ======================================
+  HOW TO USE:
+  1. In Wix Editor: Settings > Custom Code > + Add Custom Code
+  2. Paste this code
+  3. Set placement to "Head"
+  4. Set "Pages": All pages
+  5. Save & Publish
+  ======================================
+-->
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- CrossFit Troy Global Overrides -->
+<style>
+  /* Apply fonts globally across Wix site */
+  body, .font_0, .font_1, .font_2, .font_3, .font_4,
+  .font_5, .font_6, .font_7, .font_8, .font_9 {
+    font-family: 'Montserrat', system-ui, sans-serif !important;
+  }
+  h1, h2, h3, h4, h5, h6,
+  [data-hook="title"], .headlineFont {
+    font-family: 'Bebas Neue', 'Montserrat', sans-serif !important;
+  }
+
+  /* CrossFit Troy design tokens — use in Wix custom CSS */
+  :root {
+    --cft-bg:          #0e0e0e;
+    --cft-bg-light:    #151515;
+    --cft-bg-card:     #1a1a1a;
+    --cft-text:        #e8e8e8;
+    --cft-text-dim:    #888;
+    --cft-text-bright: #fff;
+    --cft-accent:      #e63946;
+    --cft-accent-dark: #b8222e;
+    --cft-accent-glow: rgba(230, 57, 70, .35);
+    --cft-accent-orange: #ff6b35;
+    --cft-border:      rgba(255,255,255,.07);
+    --cft-radius:      12px;
+    --cft-radius-sm:   8px;
+    --cft-radius-lg:   20px;
+    --cft-transition:  .3s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* Dark theme override for Wix site background */
+  #SITE_CONTAINER,
+  [id^="comp-"],
+  .LWbAav {
+    background-color: var(--cft-bg) !important;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Selection color */
+  ::selection {
+    background: var(--cft-accent);
+    color: #fff;
+  }
+</style>

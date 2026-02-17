@@ -1,0 +1,1712 @@
+<!--
+  CROSSFIT TROY — Wix Drop-In Embed
+  ==================================
+  HOW TO USE IN WIX:
+  1. In Wix Editor, add an "Embed HTML" (Custom Element / HTML iframe) component
+  2. Set it to "Code" mode
+  3. Paste this entire file's contents
+  4. Resize the component to fill your page (full width, full height)
+  5. Replace "YOUR_IMAGE_URL_HERE" below with your Wix Media URL for the gym photo
+     (Upload gym-photo.avif to Wix Media Manager, copy the URL)
+  6. Update the Google Maps embed URL if needed
+  7. Update social media links (Instagram, Facebook, YouTube)
+  ==================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   CROSSFIT TROY — Styles (Wix Embed)
+   ============================================ */
+:root {
+  --bg:          #0e0e0e;
+  --bg-light:    #151515;
+  --bg-card:     #1a1a1a;
+  --bg-card-alt: #1f1f1f;
+  --text:        #e8e8e8;
+  --text-dim:    #888;
+  --text-bright: #fff;
+  --accent:      #e63946;
+  --accent-dark: #b8222e;
+  --accent-glow: rgba(230, 57, 70, .35);
+  --accent-orange: #ff6b35;
+  --border:      rgba(255,255,255,.07);
+  --border-light:rgba(255,255,255,.12);
+  --radius:      12px;
+  --radius-sm:   8px;
+  --radius-lg:   20px;
+  --nav-h:       72px;
+  --font-body:   'Montserrat', system-ui, sans-serif;
+  --font-display:'Bebas Neue', 'Montserrat', sans-serif;
+  --transition:  .3s cubic-bezier(.4,0,.2,1);
+  --transition-slow: .6s cubic-bezier(.4,0,.2,1);
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; scroll-padding-top: var(--nav-h); }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; font: inherit; border: none; background: none; }
+::selection { background: var(--accent); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.container { width: 90%; max-width: 1200px; margin: 0 auto; }
+.text-accent { color: var(--accent); }
+.required { color: var(--accent); }
+
+.section-header { text-align: center; margin-bottom: 3.5rem; }
+.section-header__tag {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .75rem;
+  padding: .35rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 50px;
+}
+.section-header__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--text-bright);
+  letter-spacing: 2px;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.section-header__desc {
+  color: var(--text-dim);
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .85rem 2rem;
+  font-weight: 700;
+  font-size: .95rem;
+  border-radius: var(--radius-sm);
+  letter-spacing: .5px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.btn--primary { background: var(--accent); color: #fff; }
+.btn--primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+.btn--outline { border: 2px solid var(--border-light); color: var(--text-bright); }
+.btn--outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.btn--full { width: 100%; }
+.btn--large { padding: 1.1rem 2.6rem; font-size: 1.05rem; }
+.btn--glow { box-shadow: 0 0 20px var(--accent-glow), 0 0 60px rgba(230,57,70,.12); }
+.btn--glow:hover { box-shadow: 0 0 30px var(--accent-glow), 0 0 80px rgba(230,57,70,.2); }
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,.25) 10%, transparent 70%);
+  opacity: 0;
+  transform: scale(2);
+  transition: opacity .4s;
+}
+.btn:active::after { opacity: 1; transform: scale(0); transition: none; }
+
+.section__skew-top {
+  height: 80px;
+  margin-top: -80px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+.section__skew-top::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: -5%; right: -5%;
+  height: 160px;
+  background: inherit;
+  transform: skewY(-2.5deg);
+  transform-origin: bottom left;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+  transition-delay: calc(var(--delay, 0) * .12s);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* NAV */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 1000;
+  transition: background var(--transition), box-shadow var(--transition);
+}
+.nav.scrolled {
+  background: rgba(14,14,14,.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 var(--border);
+}
+.nav__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 100%;
+}
+.nav__logo {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  color: var(--text-bright);
+  z-index: 1001;
+}
+.nav__logo-icon { color: var(--accent); font-size: 1.2rem; transition: transform var(--transition); }
+.nav__logo:hover .nav__logo-icon { transform: rotate(45deg); }
+.nav__logo strong { color: var(--accent); }
+.nav__menu { display: flex; align-items: center; gap: 1.8rem; }
+.nav__link {
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  position: relative;
+  transition: color var(--transition);
+}
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: var(--accent);
+  transition: width var(--transition);
+}
+.nav__link:hover, .nav__link.active { color: var(--text-bright); }
+.nav__link:hover::after, .nav__link.active::after { width: 100%; }
+.nav__cta-btn {
+  background: var(--accent);
+  color: #fff !important;
+  padding: .55rem 1.4rem;
+  border-radius: var(--radius-sm);
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+.nav__cta-btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 1001;
+  padding: 4px;
+}
+.nav__toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-bright);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+.nav__toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__toggle.open span:nth-child(2) { opacity: 0; }
+.nav__toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav__link--portal { color: var(--accent) !important; font-size: .8rem !important; }
+
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: calc(var(--nav-h) + 2rem) 2rem 4rem;
+}
+.hero__bg { position: absolute; inset: 0; z-index: 0; }
+.hero__gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(230,57,70,.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(255,107,53,.08) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(14,14,14,.6) 0%, var(--bg) 100%);
+}
+.hero__grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridMove 20s linear infinite;
+}
+@keyframes gridMove {
+  0%   { transform: translate(0, 0); }
+  100% { transform: translate(60px, 60px); }
+}
+.hero__particles { position: absolute; inset: 0; }
+.hero__particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particleFloat linear infinite;
+}
+@keyframes particleFloat {
+  0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+.hero__content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 900px;
+}
+.hero__subtitle {
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: 5px;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+}
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10vw, 7rem);
+  line-height: .95;
+  color: var(--text-bright);
+  margin-bottom: 1rem;
+}
+.hero__title-line { display: block; }
+.hero__title-line--accent {
+  background: linear-gradient(135deg, var(--accent), var(--accent-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero__tagline {
+  font-size: 1.2rem;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  margin-bottom: 2.5rem;
+}
+.hero__actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 4rem;
+}
+.hero__stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.hero__stat { text-align: center; }
+.hero__stat-number {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--text-bright);
+  letter-spacing: 1px;
+}
+.hero__stat-suffix { font-family: var(--font-display); font-size: 2rem; color: var(--accent); }
+.hero__stat-label {
+  display: block;
+  font-size: .8rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: .2rem;
+}
+.hero__scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+  color: var(--text-dim);
+  font-size: .7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+.hero__scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+}
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(8px); }
+}
+
+/* WHY */
+.why { padding: 6rem 0; background: var(--bg-light); position: relative; }
+.why .section__skew-top { background: var(--bg-light); }
+.why .section__skew-top::before { background: var(--bg-light); }
+.why__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+.why__card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.why__card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-orange));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+.why__card:hover::before { transform: scaleX(1); }
+.why__card:hover {
+  border-color: var(--border-light);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,.3);
+}
+.why__card-icon { width: 48px; height: 48px; color: var(--accent); margin-bottom: 1.2rem; }
+.why__card-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--text-bright);
+  letter-spacing: 1px;
+  margin-bottom: .6rem;
+}
+.why__card-desc { color: var(--text-dim); font-size: .95rem; line-height: 1.6; }
+
+/* ABOUT */
+.about { padding: 6rem 0; background: var(--bg); }
+.about__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin-bottom: 6rem;
+}
+.about__image-wrapper { position: relative; }
+.about__image {
+  width: 100%;
+  aspect-ratio: 4/5;
+  border-radius: var(--radius);
+  object-fit: cover;
+  display: block;
+}
+.about__image-border {
+  position: absolute;
+  top: 16px; left: 16px;
+  width: 100%; height: 100%;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  z-index: -1;
+  transition: var(--transition);
+}
+.about__image-wrapper:hover .about__image-border { top: 12px; left: 12px; }
+.about__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--text-bright);
+  letter-spacing: 2px;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+.about__text-block p { color: var(--text-dim); margin-bottom: 1rem; line-height: 1.7; }
+.about__values { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+.about__value { display: flex; align-items: center; gap: 1rem; }
+.about__value-number {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--accent);
+  min-width: 2.5rem;
+}
+.about__value-text { font-weight: 600; color: var(--text-bright); font-size: 1rem; }
+
+/* TRAINERS */
+.trainers { padding-top: 2rem; }
+.trainers__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.trainers__card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--transition);
+}
+.trainers__card:hover {
+  border-color: var(--border-light);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,.3);
+}
+.trainers__photo {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.trainers__photo-placeholder {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: rgba(255,255,255,.2);
+  letter-spacing: 4px;
+}
+.trainers__info { padding: 1.5rem; }
+.trainers__info h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--text-bright);
+  letter-spacing: 1px;
+}
+.trainers__role {
+  display: block;
+  color: var(--accent);
+  font-size: .85rem;
+  font-weight: 600;
+  margin-bottom: .6rem;
+}
+.trainers__info p { color: var(--text-dim); font-size: .9rem; }
+
+/* PROGRAMS */
+.programs { padding: 6rem 0; background: var(--bg-light); position: relative; }
+.programs .section__skew-top { background: var(--bg-light); }
+.programs .section__skew-top::before { background: var(--bg-light); }
+.programs__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+.programs__card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.programs__card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(180deg, transparent 60%, rgba(230,57,70,.06) 100%);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.programs__card:hover::after { opacity: 1; }
+.programs__card:hover {
+  border-color: var(--border-light);
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(0,0,0,.35);
+}
+.programs__card-icon { width: 56px; height: 56px; color: var(--accent); margin-bottom: 1.5rem; }
+.programs__card-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text-bright);
+  letter-spacing: 1px;
+  margin-bottom: .8rem;
+}
+.programs__card-desc { color: var(--text-dim); font-size: .95rem; line-height: 1.6; margin-bottom: 1.5rem; }
+.programs__card-link {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: .9rem;
+  position: relative;
+  z-index: 1;
+  transition: var(--transition);
+}
+.programs__card-link:hover { color: var(--accent-orange); }
+
+/* PRICING */
+.pricing { padding: 6rem 0; background: var(--bg); }
+.pricing__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+.pricing__card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+  position: relative;
+}
+.pricing__card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,.3); }
+.pricing__card--featured {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, rgba(230,57,70,.06) 0%, var(--bg-card) 40%);
+  transform: scale(1.04);
+}
+.pricing__card--featured:hover { transform: scale(1.04) translateY(-4px); }
+.pricing__card-badge {
+  position: absolute;
+  top: -1px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+  padding: .35rem 1.2rem;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.pricing__card-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.pricing__card-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text-bright);
+  letter-spacing: 2px;
+  margin-bottom: .8rem;
+}
+.pricing__price { display: flex; align-items: baseline; justify-content: center; gap: 2px; }
+.pricing__currency { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+.pricing__amount { font-family: var(--font-display); font-size: 4rem; color: var(--text-bright); line-height: 1; }
+.pricing__period { font-size: .9rem; color: var(--text-dim); }
+.pricing__features { flex: 1; margin-bottom: 2rem; }
+.pricing__features li {
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: .95rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.pricing__features li::before { content: '\2713'; color: var(--accent); font-weight: 700; font-size: .85rem; }
+
+/* SCHEDULE */
+.schedule { padding: 6rem 0; background: var(--bg-light); position: relative; }
+.schedule .section__skew-top { background: var(--bg-light); }
+.schedule .section__skew-top::before { background: var(--bg-light); }
+.schedule__wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.schedule__tabs {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+.schedule__tabs::-webkit-scrollbar { display: none; }
+.schedule__tab {
+  flex: 1;
+  min-width: 70px;
+  padding: 1rem;
+  font-weight: 700;
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  transition: var(--transition);
+  position: relative;
+}
+.schedule__tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform var(--transition);
+}
+.schedule__tab:hover { color: var(--text-bright); }
+.schedule__tab.active { color: var(--accent); }
+.schedule__tab.active::after { transform: scaleX(1); }
+.schedule__day { display: none; padding: 1.5rem; }
+.schedule__day.active { display: block; animation: fadeInUp .3s ease; }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.schedule__class {
+  display: grid;
+  grid-template-columns: 100px 1fr 140px;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+.schedule__class:nth-child(odd) { background: rgba(255,255,255,.02); }
+.schedule__class:hover { background: rgba(230,57,70,.06); }
+.schedule__time { font-weight: 700; font-size: .9rem; color: var(--accent); }
+.schedule__name { font-weight: 600; color: var(--text-bright); }
+.schedule__coach { color: var(--text-dim); font-size: .85rem; text-align: right; }
+
+/* TESTIMONIALS */
+.testimonials { padding: 6rem 0; background: var(--bg); }
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.testimonials__card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  transition: var(--transition);
+}
+.testimonials__card:hover { border-color: var(--border-light); transform: translateY(-4px); }
+.testimonials__stars { color: #f5a623; font-size: 1.1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+.testimonials__quote {
+  color: var(--text);
+  font-style: italic;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  font-size: .95rem;
+}
+.testimonials__author { display: flex; align-items: center; gap: .8rem; }
+.testimonials__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-orange));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: .8rem;
+  color: #fff;
+}
+.testimonials__author strong { display: block; color: var(--text-bright); font-size: .9rem; }
+.testimonials__author span { font-size: .8rem; color: var(--text-dim); }
+
+/* CTA BANNER */
+.cta-banner { padding: 5rem 0; position: relative; overflow: hidden; }
+.cta-banner__bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 50%, var(--accent-orange) 100%);
+  opacity: .12;
+}
+.cta-banner__content { text-align: center; position: relative; }
+.cta-banner__content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--text-bright);
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+.cta-banner__content p { color: var(--text-dim); max-width: 500px; margin: 0 auto 2rem; font-size: 1.05rem; }
+.cta-banner__actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* CONTACT */
+.contact { padding: 6rem 0; background: var(--bg); }
+.contact__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.contact__info { display: flex; flex-direction: column; gap: 1.5rem; }
+.contact__info-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+.contact__info-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--text-bright);
+  letter-spacing: 1px;
+  margin-bottom: .5rem;
+}
+.contact__info-card p { color: var(--text-dim); font-size: .95rem; line-height: 1.6; }
+.contact__info-card a { color: var(--accent); transition: color var(--transition); }
+.contact__info-card a:hover { color: var(--accent-orange); }
+.contact__socials { display: flex; gap: .8rem; }
+.contact__social-link {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.contact__social-link svg { width: 18px; height: 18px; }
+.contact__social-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.contact__map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+
+.contact__form-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+}
+.contact__form h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text-bright);
+  letter-spacing: 1px;
+  margin-bottom: 1.5rem;
+}
+.form__group { margin-bottom: 1.2rem; }
+.form__group label { display: block; font-size: .85rem; font-weight: 600; color: var(--text); margin-bottom: .4rem; }
+.form__group input,
+.form__group select,
+.form__group textarea {
+  width: 100%;
+  padding: .8rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-bright);
+  font-family: var(--font-body);
+  font-size: .95rem;
+  transition: border-color var(--transition);
+}
+.form__group input:focus,
+.form__group select:focus,
+.form__group textarea:focus { outline: none; border-color: var(--accent); }
+.form__group input::placeholder,
+.form__group textarea::placeholder { color: var(--text-dim); }
+.form__group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+.form__group textarea { resize: vertical; min-height: 100px; }
+.form__error { display: block; font-size: .8rem; color: var(--accent); min-height: 1.2em; margin-top: .3rem; }
+.form__group input.error,
+.form__group textarea.error { border-color: var(--accent); }
+.form__success {
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  background: rgba(76,175,80,.1);
+  border: 1px solid rgba(76,175,80,.3);
+  border-radius: var(--radius-sm);
+}
+.form__success p { color: #66bb6a; font-weight: 600; }
+
+/* FOOTER */
+.footer { padding: 4rem 0 2rem; background: var(--bg-light); border-top: 1px solid var(--border); }
+.footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border);
+}
+.footer__brand p { color: var(--text-dim); margin-top: 1rem; font-size: .95rem; line-height: 1.6; }
+.footer__links h4,
+.footer__contact h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--text-bright);
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+.footer__links li { margin-bottom: .5rem; }
+.footer__links a { color: var(--text-dim); font-size: .9rem; transition: color var(--transition); }
+.footer__links a:hover { color: var(--accent); }
+.footer__contact p { color: var(--text-dim); font-size: .9rem; line-height: 1.6; }
+.footer__contact a { color: var(--text-dim); transition: color var(--transition); }
+.footer__contact a:hover { color: var(--accent); }
+.footer__bottom { padding-top: 1.5rem; text-align: center; }
+.footer__bottom p { color: var(--text-dim); font-size: .85rem; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .about__row { grid-template-columns: 1fr; gap: 2.5rem; }
+  .footer__grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .contact__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  :root { --nav-h: 64px; }
+  .nav__toggle { display: flex; }
+  .nav__menu {
+    position: fixed;
+    inset: 0;
+    background: rgba(14,14,14,.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.8rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+  }
+  .nav__menu.open { opacity: 1; visibility: visible; }
+  .nav__link { font-size: 1.2rem; }
+  .nav__cta-btn { font-size: 1rem; padding: .7rem 2rem; }
+  .hero__stats { gap: 1.5rem; }
+  .hero__stat-number { font-size: 2rem; }
+  .schedule__class { grid-template-columns: 80px 1fr; gap: .5rem; }
+  .schedule__coach { grid-column: 1 / -1; text-align: left; padding-left: 80px; margin-top: -.4rem; }
+  .footer__grid { grid-template-columns: 1fr; gap: 2rem; }
+  .pricing__card--featured { transform: none; }
+  .pricing__card--featured:hover { transform: translateY(-4px); }
+}
+@media (max-width: 480px) {
+  .hero__title { font-size: clamp(2.4rem, 12vw, 4rem); }
+  .hero__actions { flex-direction: column; align-items: center; }
+  .hero__stats { flex-direction: column; gap: 1rem; }
+  .btn--large { width: 100%; }
+  .cta-banner__actions { flex-direction: column; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+  .hero__grid-lines { animation: none; }
+}
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="nav__container">
+      <a href="#hero" class="nav__logo" aria-label="CrossFit Troy Home">
+        <span class="nav__logo-icon">&#9670;</span>
+        <span class="nav__logo-text">CROSSFIT<strong>TROY</strong></span>
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__menu" id="navMenu" role="menubar">
+        <li role="none"><a href="#hero" role="menuitem" class="nav__link active">Home</a></li>
+        <li role="none"><a href="#about" role="menuitem" class="nav__link">About</a></li>
+        <li role="none"><a href="#programs" role="menuitem" class="nav__link">Programs</a></li>
+        <li role="none"><a href="#pricing" role="menuitem" class="nav__link">Pricing</a></li>
+        <li role="none"><a href="#schedule" role="menuitem" class="nav__link">Schedule</a></li>
+        <li role="none"><a href="#contact" role="menuitem" class="nav__link">Contact</a></li>
+        <li role="none"><a href="#contact" role="menuitem" class="nav__cta-btn">Get Started</a></li>
+        <li role="none"><a href="#" id="streamfitLogin" role="menuitem" class="nav__link nav__link--portal" data-streamfit="member-login">Member Login</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__bg">
+      <div class="hero__grid-lines"></div>
+      <div class="hero__particles" id="heroParticles"></div>
+      <div class="hero__gradient"></div>
+    </div>
+    <div class="hero__content">
+      <p class="hero__subtitle reveal">COLUMBIA, SC</p>
+      <h1 class="hero__title reveal">
+        <span class="hero__title-line">TRAIN HARD.</span>
+        <span class="hero__title-line hero__title-line--accent">TRAIN SMART.</span>
+      </h1>
+      <p class="hero__tagline reveal">Strength. Community. Growth.</p>
+      <div class="hero__actions reveal">
+        <a href="#contact" class="btn btn--primary btn--glow" data-streamfit="book-trial">Book Free Trial</a>
+        <a href="#programs" class="btn btn--outline">Explore Programs</a>
+      </div>
+      <div class="hero__stats reveal">
+        <div class="hero__stat">
+          <span class="hero__stat-number" data-target="500">0</span><span class="hero__stat-suffix">+</span>
+          <span class="hero__stat-label">Members</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-number" data-target="15">0</span><span class="hero__stat-suffix">+</span>
+          <span class="hero__stat-label">Coaches</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-number" data-target="30">0</span><span class="hero__stat-suffix">+</span>
+          <span class="hero__stat-label">Classes/Week</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-number" data-target="8">0</span>
+          <span class="hero__stat-label">Years Strong</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__scroll-indicator" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="why" id="why">
+    <div class="section__skew-top"></div>
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__tag">Why Us</span>
+        <h2 class="section-header__title">UNLEASH YOUR <span class="text-accent">BEST</span></h2>
+        <p class="section-header__desc">More than a gym — a community that pushes you to grow stronger every day.</p>
+      </div>
+      <div class="why__grid">
+        <div class="why__card reveal" style="--delay: 0">
+          <div class="why__card-icon">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/><path d="M16 24h16M24 16v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="why__card-title">Expert Coaching</h3>
+          <p class="why__card-desc">Certified trainers who know how to push your limits safely and effectively.</p>
+        </div>
+        <div class="why__card reveal" style="--delay: 1">
+          <div class="why__card-icon">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 8l4 8 8 1-6 5 2 8-8-4-8 4 2-8-6-5 8-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="why__card-title">Proven Results</h3>
+          <p class="why__card-desc">Our members see real transformations — strength gains, fat loss, and confidence.</p>
+        </div>
+        <div class="why__card reveal" style="--delay: 2">
+          <div class="why__card-icon">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="16" r="6" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="22" r="4" stroke="currentColor" stroke-width="2"/><circle cx="34" cy="22" r="4" stroke="currentColor" stroke-width="2"/><path d="M10 38c0-6 6-10 14-10s14 4 14 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="why__card-title">Strong Community</h3>
+          <p class="why__card-desc">A supportive, inclusive tribe that cheers you on through every rep.</p>
+        </div>
+        <div class="why__card reveal" style="--delay: 3">
+          <div class="why__card-icon">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="10" y="10" width="28" height="28" rx="4" stroke="currentColor" stroke-width="2"/><path d="M18 24l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="why__card-title">Flexible Programs</h3>
+          <p class="why__card-desc">From 5 AM to 7 PM, find a class and format that fits your life.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about__row">
+        <div class="about__image-block reveal">
+          <div class="about__image-wrapper">
+            <!-- TODO: Replace with your Wix Media URL for the gym photo -->
+            <img class="about__image" src="YOUR_IMAGE_URL_HERE" alt="CrossFit Troy gym — athletes training in Columbia, SC" loading="lazy">
+            <div class="about__image-border"></div>
+          </div>
+        </div>
+        <div class="about__text-block reveal">
+          <span class="section-header__tag">Our Story</span>
+          <h2 class="about__title">COMMUNITY-FOCUSED <span class="text-accent">FITNESS</span></h2>
+          <p>Founded in Columbia, SC, CrossFit Troy was built on a simple belief: fitness is better together. We're not your average gym — we're a family of athletes, beginners, and everyone in between who show up and put in the work.</p>
+          <p>Our mission is to empower every member with expert coaching, proven programming, and an atmosphere that turns goals into gains. Whether you're lifting for the first time or chasing competition PRs, this is your home.</p>
+          <div class="about__values">
+            <div class="about__value">
+              <span class="about__value-number">01</span>
+              <span class="about__value-text">Integrity in Training</span>
+            </div>
+            <div class="about__value">
+              <span class="about__value-number">02</span>
+              <span class="about__value-text">Community First</span>
+            </div>
+            <div class="about__value">
+              <span class="about__value-number">03</span>
+              <span class="about__value-text">Relentless Growth</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trainers -->
+      <div class="trainers">
+        <div class="section-header reveal">
+          <span class="section-header__tag">The Team</span>
+          <h2 class="section-header__title">MEET YOUR <span class="text-accent">COACHES</span></h2>
+        </div>
+        <div class="trainers__grid">
+          <div class="trainers__card reveal" style="--delay: 0">
+            <div class="trainers__photo" style="background: linear-gradient(135deg, #333, #555);">
+              <span class="trainers__photo-placeholder">PHOTO</span>
+            </div>
+            <div class="trainers__info">
+              <h3>Coach Mike</h3>
+              <span class="trainers__role">Head Coach / Owner</span>
+              <p>CrossFit L3, 10+ years coaching. Specializes in Olympic lifting and competition prep.</p>
+            </div>
+          </div>
+          <div class="trainers__card reveal" style="--delay: 1">
+            <div class="trainers__photo" style="background: linear-gradient(135deg, #333, #555);">
+              <span class="trainers__photo-placeholder">PHOTO</span>
+            </div>
+            <div class="trainers__info">
+              <h3>Coach Sarah</h3>
+              <span class="trainers__role">Strength & Conditioning</span>
+              <p>CSCS certified, former collegiate athlete. Passionate about building functional strength.</p>
+            </div>
+          </div>
+          <div class="trainers__card reveal" style="--delay: 2">
+            <div class="trainers__photo" style="background: linear-gradient(135deg, #333, #555);">
+              <span class="trainers__photo-placeholder">PHOTO</span>
+            </div>
+            <div class="trainers__info">
+              <h3>Coach Jay</h3>
+              <span class="trainers__role">HIIT / Conditioning</span>
+              <p>CrossFit L2, nutrition coach. Helps members crush conditioning and dial in their fuel.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section class="programs" id="programs">
+    <div class="section__skew-top"></div>
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__tag">What We Offer</span>
+        <h2 class="section-header__title">OUR <span class="text-accent">PROGRAMS</span></h2>
+        <p class="section-header__desc">Structured programming for every fitness level. Find your fit.</p>
+      </div>
+      <div class="programs__grid">
+        <div class="programs__card reveal" style="--delay: 0">
+          <div class="programs__card-icon">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect x="4" y="28" width="56" height="8" rx="2" stroke="currentColor" stroke-width="2.5"/>
+              <rect x="8" y="22" width="8" height="20" rx="2" stroke="currentColor" stroke-width="2.5"/>
+              <rect x="48" y="22" width="8" height="20" rx="2" stroke="currentColor" stroke-width="2.5"/>
+              <rect x="16" y="26" width="6" height="12" rx="1" stroke="currentColor" stroke-width="2"/>
+              <rect x="42" y="26" width="6" height="12" rx="1" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="programs__card-title">Strength Training</h3>
+          <p class="programs__card-desc">Structured barbell and accessory work. Build raw power with periodized programming designed for progressive overload.</p>
+          <a href="#contact" class="programs__card-link">Learn More &rarr;</a>
+        </div>
+        <div class="programs__card reveal" style="--delay: 1">
+          <div class="programs__card-icon">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M32 8v48M16 16l16 16-16 16M48 16L32 32l16 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="programs__card-title">HIIT / Conditioning</h3>
+          <p class="programs__card-desc">High-intensity interval training that torches calories and builds endurance. Fast-paced, fun, and brutally effective.</p>
+          <a href="#contact" class="programs__card-link">Learn More &rarr;</a>
+        </div>
+        <div class="programs__card reveal" style="--delay: 2">
+          <div class="programs__card-icon">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="24" cy="20" r="8" stroke="currentColor" stroke-width="2.5"/>
+              <circle cx="40" cy="20" r="8" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M8 52c0-10 8-16 16-16h16c8 0 16 6 16 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="programs__card-title">Group Classes</h3>
+          <p class="programs__card-desc">Coach-led WODs in a motivating group setting. Scale to your level and feed off the energy of the community.</p>
+          <a href="#contact" class="programs__card-link">Learn More &rarr;</a>
+        </div>
+        <div class="programs__card reveal" style="--delay: 3">
+          <div class="programs__card-icon">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="18" r="10" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M16 56c0-10 8-18 16-18s16 8 16 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M32 38v10M26 44h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="programs__card-title">Personal Training</h3>
+          <p class="programs__card-desc">1-on-1 sessions tailored to your goals. Perfect for accelerated results, injury rehab, or competition prep.</p>
+          <a href="#contact" class="programs__card-link">Learn More &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__tag">Membership</span>
+        <h2 class="section-header__title">FIND YOUR <span class="text-accent">PLAN</span></h2>
+        <p class="section-header__desc">Transparent pricing. No contracts. Cancel anytime.</p>
+      </div>
+      <div class="pricing__grid">
+        <div class="pricing__card reveal" style="--delay: 0">
+          <div class="pricing__card-header">
+            <h3>Basic</h3>
+            <div class="pricing__price">
+              <span class="pricing__currency">$</span>
+              <span class="pricing__amount">99</span>
+              <span class="pricing__period">/mo</span>
+            </div>
+          </div>
+          <ul class="pricing__features">
+            <li>3 Classes / Week</li>
+            <li>Open Gym Access</li>
+            <li>Community Events</li>
+            <li>Mobile App Access</li>
+          </ul>
+          <a href="#contact" class="btn btn--outline btn--full" data-streamfit="signup" data-plan="basic">Get Started</a>
+        </div>
+        <div class="pricing__card pricing__card--featured reveal" style="--delay: 1">
+          <div class="pricing__card-badge">Most Popular</div>
+          <div class="pricing__card-header">
+            <h3>Standard</h3>
+            <div class="pricing__price">
+              <span class="pricing__currency">$</span>
+              <span class="pricing__amount">159</span>
+              <span class="pricing__period">/mo</span>
+            </div>
+          </div>
+          <ul class="pricing__features">
+            <li>Unlimited Classes</li>
+            <li>Open Gym Access</li>
+            <li>Nutrition Guidance</li>
+            <li>Community Events</li>
+            <li>Mobile App Access</li>
+            <li>InBody Scans Monthly</li>
+          </ul>
+          <a href="#contact" class="btn btn--primary btn--full btn--glow" data-streamfit="signup" data-plan="standard">Join Now</a>
+        </div>
+        <div class="pricing__card reveal" style="--delay: 2">
+          <div class="pricing__card-header">
+            <h3>Premium</h3>
+            <div class="pricing__price">
+              <span class="pricing__currency">$</span>
+              <span class="pricing__amount">249</span>
+              <span class="pricing__period">/mo</span>
+            </div>
+          </div>
+          <ul class="pricing__features">
+            <li>Everything in Standard</li>
+            <li>2x Personal Training / Mo</li>
+            <li>Custom Programming</li>
+            <li>Priority Booking</li>
+            <li>Guest Passes (2/mo)</li>
+          </ul>
+          <a href="#contact" class="btn btn--outline btn--full" data-streamfit="signup" data-plan="premium">Go Premium</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="schedule" id="schedule">
+    <div class="section__skew-top"></div>
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__tag">Weekly Schedule</span>
+        <h2 class="section-header__title">CLASS <span class="text-accent">TIMES</span></h2>
+        <p class="section-header__desc">Find a time that works for you. All levels welcome.</p>
+      </div>
+      <div class="schedule__wrapper reveal" id="staticSchedule">
+        <div class="schedule__tabs" role="tablist">
+          <button class="schedule__tab active" role="tab" data-day="mon" aria-selected="true">Mon</button>
+          <button class="schedule__tab" role="tab" data-day="tue" aria-selected="false">Tue</button>
+          <button class="schedule__tab" role="tab" data-day="wed" aria-selected="false">Wed</button>
+          <button class="schedule__tab" role="tab" data-day="thu" aria-selected="false">Thu</button>
+          <button class="schedule__tab" role="tab" data-day="fri" aria-selected="false">Fri</button>
+          <button class="schedule__tab" role="tab" data-day="sat" aria-selected="false">Sat</button>
+          <button class="schedule__tab" role="tab" data-day="sun" aria-selected="false">Sun</button>
+        </div>
+        <div class="schedule__content">
+          <div class="schedule__day active" data-day="mon" role="tabpanel">
+            <div class="schedule__class"><span class="schedule__time">5:30 AM</span><span class="schedule__name">CrossFit WOD</span><span class="schedule__coach">Coach Mike</span></div>
+            <div class="schedule__class"><span class="schedule__time">7:00 AM</span><span class="schedule__name">Strength Training</span><span class="schedule__coach">Coach Sarah</span></div>
+            <div class="schedule__class"><span class="schedule__time">9:00 AM</span><span class="schedule__name">Open Gym</span><span class="schedule__coach">Staff</span></div>
+            <div class="schedule__class"><span class="schedule__time">12:00 PM</span><span class="schedule__name">HIIT Express</span><span class="schedule__coach">Coach Jay</span></div>
+            <div class="schedule__class"><span class="schedule__time">4:30 PM</span><span class="schedule__name">CrossFit WOD</span><span class="schedule__coach">Coach Mike</span></div>
+            <div class="schedule__class"><span class="schedule__time">5:30 PM</span><span class="schedule__name">Group Class</span><span class="schedule__coach">Coach Sarah</span></div>
+            <div class="schedule__class"><span class="schedule__time">6:30 PM</span><span class="schedule__name">Conditioning</span><span class="schedule__coach">Coach Jay</span></div>
+          </div>
+          <div class="schedule__day" data-day="tue" role="tabpanel" hidden>
+            <div class="schedule__class"><span class="schedule__time">5:30 AM</span><span class="schedule__name">HIIT / Conditioning</span><span class="schedule__coach">Coach Jay</span></div>
+            <div class="schedule__class"><span class="schedule__time">7:00 AM</span><span class="schedule__name">CrossFit WOD</span><span class="schedule__coach">Coach Mike</span></div>
+            <div class="schedule__class"><span class="schedule__time">9:00 AM</span><span class="schedule__name">Open Gym</span><span class="schedule__coach">Staff</span></div>
+            <div class="schedule__class"><span class="schedule__time">12:00 PM</span><span class="schedule__name">Strength Training</span><span class="schedule__coach">Coach Sarah</span></div>
+            <div class="schedule__class"><span class="schedule__time">4:30 PM</span><span class="schedule__name">Olympic Lifting</span><span class="schedule__coach">Coach Mike</span></div>
+            <div class="schedule__class"><span class="schedule__time">5:30 PM</span><span class="schedule__name">CrossFit WOD</span><span class="schedule__coach">Coach Sarah</span></div>
+          </div>
+          <div class="schedule__day" data-day="wed" role="tabpanel" hidden>
+            <div class="schedule__class"><span class="schedule__time">5:30 AM</span><span class="schedule__name">CrossFit WOD</span><span class="schedule__coach">Coach Sarah</span></div>
+            <div class="schedule__class"><span class="schedule__time">7:00 AM</span><span class="schedule__name">Strength Training</span><span class="schedule__coach">Coach Mike</span></div>
+            <div class="schedule__class"><span class="schedule__time">9:00 AM</span><span class="schedule__name">Mobility & Recovery</span><span class="schedule__coach">Coach Jay</span></div>
+            <div class="schedule__class"><span class="schedule__time">12:00 PM</span><span class="schedule__name">HIIT Express</span><span class="schedule__coach">Coach Jay</span></div>
+            <div class="schedule__class"><span class="schedule__time">4:30 PM</span><span class="schedule__name">CrossFit WOD</span><span class="schedule__coach">Coach Mike</span></div>
+            <div class="schedule__class"><span class="schedule__time">5:30 PM</span><span class="schedule__name">Group Class</span><span class="schedule__coach">Coach Sarah</span></div>
+          </div>
+          <div class="schedule__day" data-day="thu" role="tabpanel" hidden>
+            <div class="schedule__class"><span class="schedule__time">5:30 AM</span><span class="schedule__name">HIIT / Conditioning</span><span class="schedule__coach">Coach Jay</span></div>
+            <div class="schedule__class"><span class="schedule__time">7:00 AM</span><span class="schedule__name">CrossFit WOD</span><span class="schedule__coach">Coach Mike</span></div>
+            <div class="schedule__class"><span class="schedule__time">9:00 AM</span><span class="schedule__name">Open Gym</span><span class="schedule__coach">Staff</span></div>
+            <div class="schedule__class"><span class="schedule__time">12:00 PM</span><span class="schedule__name">Strength Training</span><span class="schedule__coach">Coach Sarah</span></div>
+            <div class="schedule__class"><span class="schedule__time">5:30 PM</span><span class="schedule__name">CrossFit WOD</span><span class="schedule__coach">Coach Mike</span></div>
+            <div class="schedule__class"><span class="schedule__time">6:30 PM</span><span class="schedule__name">Personal Training</span><span class="schedule__coach">By Appointment</span></div>
+          </div>
+          <div class="schedule__day" data-day="fri" role="tabpanel" hidden>
+            <div class="schedule__class"><span class="schedule__time">5:30 AM</span><span class="schedule__name">CrossFit WOD</span><span class="schedule__coach">Coach Mike</span></div>
+            <div class="schedule__class"><span class="schedule__time">7:00 AM</span><span class="schedule__name">Strength Training</span><span class="schedule__coach">Coach Sarah</span></div>
+            <div class="schedule__class"><span class="schedule__time">9:00 AM</span><span class="schedule__name">Open Gym</span><span class="schedule__coach">Staff</span></div>
+            <div class="schedule__class"><span class="schedule__time">12:00 PM</span><span class="schedule__name">HIIT Express</span><span class="schedule__coach">Coach Jay</span></div>
+            <div class="schedule__class"><span class="schedule__time">4:30 PM</span><span class="schedule__name">Friday Throwdown</span><span class="schedule__coach">All Coaches</span></div>
+          </div>
+          <div class="schedule__day" data-day="sat" role="tabpanel" hidden>
+            <div class="schedule__class"><span class="schedule__time">8:00 AM</span><span class="schedule__name">Community WOD</span><span class="schedule__coach">All Coaches</span></div>
+            <div class="schedule__class"><span class="schedule__time">9:30 AM</span><span class="schedule__name">Olympic Lifting</span><span class="schedule__coach">Coach Mike</span></div>
+            <div class="schedule__class"><span class="schedule__time">10:30 AM</span><span class="schedule__name">Open Gym</span><span class="schedule__coach">Staff</span></div>
+          </div>
+          <div class="schedule__day" data-day="sun" role="tabpanel" hidden>
+            <div class="schedule__class"><span class="schedule__time">9:00 AM</span><span class="schedule__name">Yoga & Mobility</span><span class="schedule__coach">Guest Instructor</span></div>
+            <div class="schedule__class"><span class="schedule__time">10:30 AM</span><span class="schedule__name">Open Gym</span><span class="schedule__coach">Staff</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__tag">Testimonials</span>
+        <h2 class="section-header__title">WHAT OUR <span class="text-accent">MEMBERS</span> SAY</h2>
+      </div>
+      <div class="testimonials__grid">
+        <div class="testimonials__card reveal" style="--delay: 0">
+          <div class="testimonials__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote class="testimonials__quote">"CrossFit Troy changed my life. I've lost 40 lbs, gained muscle, and found a community that genuinely cares. Best decision I ever made."</blockquote>
+          <div class="testimonials__author">
+            <div class="testimonials__avatar">JD</div>
+            <div><strong>Jake D.</strong><span>Member since 2022</span></div>
+          </div>
+        </div>
+        <div class="testimonials__card reveal" style="--delay: 1">
+          <div class="testimonials__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote class="testimonials__quote">"The coaches here are next level. They scale everything perfectly whether you're day 1 or year 5. I've never felt more confident in a gym."</blockquote>
+          <div class="testimonials__author">
+            <div class="testimonials__avatar">AM</div>
+            <div><strong>Ashley M.</strong><span>Member since 2021</span></div>
+          </div>
+        </div>
+        <div class="testimonials__card reveal" style="--delay: 2">
+          <div class="testimonials__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote class="testimonials__quote">"I came for the workouts, stayed for the people. The 5:30 AM crew is my second family. Can't imagine training anywhere else."</blockquote>
+          <div class="testimonials__author">
+            <div class="testimonials__avatar">RT</div>
+            <div><strong>Rob T.</strong><span>Member since 2020</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="cta-banner__bg"></div>
+    <div class="container">
+      <div class="cta-banner__content reveal">
+        <h2>READY TO <span class="text-accent">START?</span></h2>
+        <p>Your first class is free. No pressure. No commitment. Just show up and see what you're made of.</p>
+        <div class="cta-banner__actions">
+          <a href="#contact" class="btn btn--primary btn--large btn--glow" data-streamfit="book-trial">Book Free Trial</a>
+          <a href="tel:+18035551234" class="btn btn--outline btn--large">Call (803) 555-1234</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__tag">Get In Touch</span>
+        <h2 class="section-header__title">CONTACT <span class="text-accent">US</span></h2>
+        <p class="section-header__desc">Drop in, call, or fill out the form. We'd love to hear from you.</p>
+      </div>
+      <div class="contact__grid">
+        <div class="contact__info reveal">
+          <div class="contact__info-card">
+            <h3>Visit Us</h3>
+            <p>1234 Main Street<br>Columbia, SC 29201</p>
+          </div>
+          <div class="contact__info-card">
+            <h3>Hours</h3>
+            <p>Mon–Fri: 5:00 AM – 8:00 PM<br>Saturday: 8:00 AM – 12:00 PM<br>Sunday: 9:00 AM – 12:00 PM</p>
+          </div>
+          <div class="contact__info-card">
+            <h3>Contact</h3>
+            <p>
+              <a href="tel:+18035551234">(803) 555-1234</a><br>
+              <a href="mailto:info@crossfittroy.com">info@crossfittroy.com</a>
+            </p>
+          </div>
+          <div class="contact__info-card">
+            <h3>Follow Us</h3>
+            <div class="contact__socials">
+              <a href="#" aria-label="Instagram" class="contact__social-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="#" aria-label="Facebook" class="contact__social-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+              </a>
+              <a href="#" aria-label="YouTube" class="contact__social-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="contact__map">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d105912.34649498616!2d-81.09811844414063!3d34.00071439999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88f8a5b2e1c1b3e7%3A0x2e0b3b3b3b3b3b3b!2sColumbia%2C%20SC!5e0!3m2!1sen!2sus!4v1699999999999"
+              width="100%"
+              height="250"
+              style="border:0; border-radius: 12px;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="CrossFit Troy Location - Columbia, SC"
+            ></iframe>
+          </div>
+        </div>
+        <div class="contact__form-wrapper reveal">
+          <form class="contact__form" id="contactForm" novalidate>
+            <h3>Send Us a Message</h3>
+            <div class="form__group">
+              <label for="formName">Full Name <span class="required">*</span></label>
+              <input type="text" id="formName" name="name" required autocomplete="name" placeholder="Your full name">
+              <span class="form__error" id="nameError"></span>
+            </div>
+            <div class="form__group">
+              <label for="formEmail">Email <span class="required">*</span></label>
+              <input type="email" id="formEmail" name="email" required autocomplete="email" placeholder="your@email.com">
+              <span class="form__error" id="emailError"></span>
+            </div>
+            <div class="form__group">
+              <label for="formPhone">Phone</label>
+              <input type="tel" id="formPhone" name="phone" autocomplete="tel" placeholder="(803) 555-1234">
+              <span class="form__error" id="phoneError"></span>
+            </div>
+            <div class="form__group">
+              <label for="formClass">Preferred Class</label>
+              <select id="formClass" name="preferred_class">
+                <option value="">Select a class (optional)</option>
+                <option value="crossfit">CrossFit WOD</option>
+                <option value="strength">Strength Training</option>
+                <option value="hiit">HIIT / Conditioning</option>
+                <option value="group">Group Classes</option>
+                <option value="personal">Personal Training</option>
+                <option value="unsure">Not sure yet</option>
+              </select>
+            </div>
+            <div class="form__group">
+              <label for="formMessage">Message <span class="required">*</span></label>
+              <textarea id="formMessage" name="message" rows="4" required placeholder="How can we help you?"></textarea>
+              <span class="form__error" id="messageError"></span>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full btn--glow">
+              <span class="btn__text">Send Message</span>
+              <span class="btn__loader" hidden>Sending...</span>
+            </button>
+            <div class="form__success" id="formSuccess" hidden>
+              <p>Thanks! We'll be in touch soon.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#hero" class="nav__logo">
+            <span class="nav__logo-icon">&#9670;</span>
+            <span class="nav__logo-text">CROSSFIT<strong>TROY</strong></span>
+          </a>
+          <p>Strength. Community. Growth.<br>Columbia, SC's premier CrossFit box.</p>
+        </div>
+        <div class="footer__links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__links">
+          <h4>Programs</h4>
+          <ul>
+            <li><a href="#programs">Strength Training</a></li>
+            <li><a href="#programs">HIIT / Conditioning</a></li>
+            <li><a href="#programs">Group Classes</a></li>
+            <li><a href="#programs">Personal Training</a></li>
+          </ul>
+        </div>
+        <div class="footer__contact">
+          <h4>Contact</h4>
+          <p>1234 Main Street<br>Columbia, SC 29201</p>
+          <p><a href="tel:+18035551234">(803) 555-1234</a></p>
+          <p><a href="mailto:info@crossfittroy.com">info@crossfittroy.com</a></p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 CrossFit Troy. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+/* ============================================
+   CROSSFIT TROY — JavaScript (Wix Embed)
+   ============================================ */
+(function() {
+  'use strict';
+
+  var nav         = document.getElementById('nav');
+  var navToggle   = document.getElementById('navToggle');
+  var navMenu     = document.getElementById('navMenu');
+  var navLinks    = document.querySelectorAll('.nav__link');
+  var sections    = document.querySelectorAll('section[id]');
+  var reveals     = document.querySelectorAll('.reveal');
+  var statNumbers = document.querySelectorAll('.hero__stat-number[data-target]');
+  var scheduleTabs= document.querySelectorAll('.schedule__tab');
+  var scheduleDays= document.querySelectorAll('.schedule__day');
+  var contactForm = document.getElementById('contactForm');
+  var particles   = document.getElementById('heroParticles');
+
+  // 1. STICKY NAV
+  function handleScroll() {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  }
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
+
+  // 2. MOBILE MENU
+  function toggleMenu() {
+    var isOpen = navToggle.classList.toggle('open');
+    navMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+  navToggle.addEventListener('click', toggleMenu);
+  navMenu.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', function() {
+      if (navMenu.classList.contains('open')) toggleMenu();
+    });
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && navMenu.classList.contains('open')) toggleMenu();
+  });
+
+  // 3. ACTIVE NAV
+  function setActiveNav() {
+    var scrollY = window.scrollY + 120;
+    var currentId = '';
+    sections.forEach(function(section) {
+      if (scrollY >= section.offsetTop && scrollY < section.offsetTop + section.offsetHeight) {
+        currentId = section.id;
+      }
+    });
+    navLinks.forEach(function(link) {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+    });
+  }
+  window.addEventListener('scroll', setActiveNav, { passive: true });
+
+  // 4. SCROLL REVEAL
+  var revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(function(el) { revealObserver.observe(el); });
+
+  // 5. ANIMATED COUNTERS
+  var countersStarted = false;
+  function animateCounters() {
+    if (countersStarted) return;
+    countersStarted = true;
+    statNumbers.forEach(function(el) {
+      var target = parseInt(el.dataset.target, 10);
+      var step = target / (2000 / 16);
+      var current = 0;
+      function update() {
+        current += step;
+        if (current >= target) { el.textContent = target; return; }
+        el.textContent = Math.floor(current);
+        requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    });
+  }
+  var statsObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) { animateCounters(); statsObserver.unobserve(entry.target); }
+    });
+  }, { threshold: 0.5 });
+  var statsSection = document.querySelector('.hero__stats');
+  if (statsSection) statsObserver.observe(statsSection);
+
+  // 6. HERO PARTICLES
+  function createParticles() {
+    if (!particles) return;
+    var count = window.innerWidth < 768 ? 12 : 25;
+    for (var i = 0; i < count; i++) {
+      var particle = document.createElement('div');
+      particle.classList.add('hero__particle');
+      var size = Math.random() * 4 + 1;
+      var left = Math.random() * 100;
+      var duration = Math.random() * 15 + 10;
+      var delay = Math.random() * 15;
+      var hue = Math.random() > 0.5 ? '0' : '20';
+      particle.style.cssText =
+        'width:' + size + 'px;height:' + size + 'px;left:' + left + '%;' +
+        'background:hsla(' + hue + ',80%,55%,' + (Math.random() * 0.5 + 0.2) + ');' +
+        'box-shadow:0 0 ' + (size * 3) + 'px hsla(' + hue + ',80%,55%,.3);' +
+        'animation-duration:' + duration + 's;animation-delay:' + delay + 's;';
+      particles.appendChild(particle);
+    }
+  }
+  createParticles();
+
+  // 7. SCHEDULE TABS
+  scheduleTabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      var day = tab.dataset.day;
+      scheduleTabs.forEach(function(t) {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      scheduleDays.forEach(function(panel) {
+        var isActive = panel.dataset.day === day;
+        panel.classList.toggle('active', isActive);
+        panel.hidden = !isActive;
+      });
+    });
+  });
+
+  // 8. CONTACT FORM VALIDATION
+  function validateField(input, errorEl, rules) {
+    var value = input.value.trim();
+    var message = '';
+    if (rules.required && !value) {
+      message = rules.label + ' is required';
+    } else if (rules.email && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      message = 'Please enter a valid email';
+    } else if (rules.phone && value && !/^[\d\s()+\-]{7,}$/.test(value)) {
+      message = 'Please enter a valid phone number';
+    }
+    errorEl.textContent = message;
+    input.classList.toggle('error', !!message);
+    return !message;
+  }
+
+  if (contactForm) {
+    var fields = {
+      name:    { el: document.getElementById('formName'),    err: document.getElementById('nameError'),    rules: { required: true, label: 'Name' } },
+      email:   { el: document.getElementById('formEmail'),   err: document.getElementById('emailError'),   rules: { required: true, email: true, label: 'Email' } },
+      phone:   { el: document.getElementById('formPhone'),   err: document.getElementById('phoneError'),   rules: { phone: true, label: 'Phone' } },
+      message: { el: document.getElementById('formMessage'), err: document.getElementById('messageError'), rules: { required: true, label: 'Message' } }
+    };
+    Object.keys(fields).forEach(function(key) {
+      var f = fields[key];
+      f.el.addEventListener('blur', function() { validateField(f.el, f.err, f.rules); });
+      f.el.addEventListener('input', function() {
+        if (f.el.classList.contains('error')) validateField(f.el, f.err, f.rules);
+      });
+    });
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var valid = true;
+      Object.keys(fields).forEach(function(key) {
+        var f = fields[key];
+        if (!validateField(f.el, f.err, f.rules)) valid = false;
+      });
+      if (!valid) return;
+      var btnText = contactForm.querySelector('.btn__text');
+      var btnLoader = contactForm.querySelector('.btn__loader');
+      var success = document.getElementById('formSuccess');
+      btnText.hidden = true;
+      btnLoader.hidden = false;
+      setTimeout(function() {
+        btnText.hidden = false;
+        btnLoader.hidden = true;
+        success.hidden = false;
+        contactForm.reset();
+        Object.keys(fields).forEach(function(key) {
+          fields[key].err.textContent = '';
+          fields[key].el.classList.remove('error');
+        });
+        setTimeout(function() { success.hidden = true; }, 5000);
+      }, 1200);
+    });
+  }
+
+  // 9. SMOOTH SCROLL
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
